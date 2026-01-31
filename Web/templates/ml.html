@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section id="ml-prediction">
+  <h2>Machine Learning Prediction</h2>
+  <p>Real-time prediction using ML model</p>
+
+  <div class="ml-container">
+    <div class="ml-input">
+      <h3>Input Parameters</h3>
+
+      <input type="number" id="sensor1" placeholder="Sensor 1 (ppm)" />
+      <input type="number" id="sensor2" placeholder="Sensor 2 (°C)" />
+      <input type="number" id="sensor3" placeholder="Sensor 3 (%)" />
+
+      <button onclick="predict()">Predict</button>
+    </div>
+
+    <div class="ml-output">
+      <h3>Prediction Result</h3>
+      <p><strong>Label:</strong> <span id="label">—</span></p>
+      <p><strong>Confidence:</strong> <span id="confidence">—</span></p>
+      <p><strong>Inference Time:</strong> <span id="time">—</span></p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

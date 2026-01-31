@@ -1,0 +1,473 @@
+/* =====================================================
+   GLOBAL RESET & BASE STYLES
+   ===================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #ffffff;      /* Dark background */
+  color: #121212;           /* Light text */
+  min-height: 100vh;
+}
+
+/* =====================================================
+   NAVIGATION BAR
+   ===================================================== */
+nav {
+  background: #2e7d32;      /* Green theme */
+  padding: 15px 20px;
+}
+
+nav h2 {
+  color: white;
+  display: inline-block;
+  margin-right: 30px;
+  font-weight: 600;
+}
+
+nav a {
+  color: white;
+  margin-right: 15px;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   MAIN PAGE CONTAINER
+   ===================================================== */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* =====================================================
+   DASHBOARD GRID (AUTO FIT)
+   ===================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+/* =====================================================
+   CARD DESIGN (SENSORS / SIGNALS)
+   ===================================================== */
+.card {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  font-size: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+/* =====================================================
+   PAGE CENTER (LOGIN / AUTH SCREENS)
+   ===================================================== */
+.page-center {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+}
+
+/* =====================================================
+   FORM CARD (LOGIN / REGISTER)
+   ===================================================== */
+.card-box {
+  background: #ffffff;
+  width: 380px;
+  padding: 32px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+/* =====================================================
+   FORM HEADINGS
+   ===================================================== */
+.card-box h2 {
+  margin-bottom: 6px;
+  color: #2e7d32;
+}
+
+.card-box p {
+  color: #555;
+  font-size: 14px;
+}
+
+/* =====================================================
+   INPUT FIELDS
+   ===================================================== */
+.card-box input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 14px;
+  border-radius: 8px;
+  border: 1px solid #c8e6c9;
+  outline: none;
+  font-size: 14px;
+}
+
+.card-box input:focus {
+  border-color: #43a047;
+}
+
+/* =====================================================
+   BUTTONS (GLOBAL)
+   ===================================================== */
+button {
+  padding: 12px 18px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #22c55e;
+  color: #000;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #16a34a;
+}
+
+/* =====================================================
+   SENSOR STATUS COLORS
+   ===================================================== */
+.good {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.fair {
+  color: #f9a825;
+  font-weight: bold;
+}
+
+.poor {
+  color: #c62828;
+  font-weight: bold;
+}
+
+/* =====================================================
+   LED INDICATOR
+   ===================================================== */
+.sensor {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.led {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-left: 10px;
+}
+
+.led.on {
+  background: #2e7d32;
+  box-shadow: 0 0 8px #2e7d32;
+}
+
+.led.off {
+  background: #c62828;
+  box-shadow: 0 0 8px #c62828;
+}
+
+/* =====================================================
+   SENSOR TABLE (LOGS / HISTORY)
+   ===================================================== */
+.dashboard {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px;
+}
+
+.panel {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.sensor-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sensor-table th,
+.sensor-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.sensor-table th {
+  background: #f4f8f4;
+  font-weight: 600;
+}
+
+/* =====================================================
+   BADGES
+   ===================================================== */
+.badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badge.good {
+  background: #d4f8d4;
+  color: #2e7d32;
+}
+
+.badge.warn {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.badge.bad {
+  background: #f8d7da;
+  color: #842029;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN (AUTO FIT)
+   ===================================================== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .container,
+  .dashboard {
+    padding: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  nav {
+    text-align: center;
+  }
+
+  nav h2 {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 8px;
+  }
+
+  .card-box {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  button {
+    font-size: 14px;
+  }
+}
+
+/* Very Small Screens */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .sensor-table th,
+  .sensor-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+/* ===== HOME PAGE LAYOUT ===== */
+.home-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* ===== TODO LIST ===== */
+.todo-list {
+  list-style: none;
+  padding: 0;
+}
+
+.todo-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f4f8f4;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.todo-actions a {
+  margin-left: 10px;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.todo-actions a:hover {
+  opacity: 0.7;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== DROPDOWN MENU ===== */
+.dropdown {
+  display: inline-block;
+  position: relative;
+}
+
+.dropbtn {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #ffffff;
+  min-width: 160px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+  border-radius: 6px;
+}
+
+.dropdown-content a {
+  color: #2e7d32;
+  padding: 10px 14px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f8f4;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+/* ================= DASHBOARD METRICS ================= */
+
+.section-title {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.last-updated {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* Grid layout */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px;
+}
+
+/* Card base */
+.metric-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Labels & values */
+.metric-card .label {
+  display: block;
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 6px;
+}
+
+.metric-card .value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Accent colors */
+.metric-card.temp { border-top: 4px solid #ff6b6b; }
+.metric-card.humidity { border-top: 4px solid #4dabf7; }
+.metric-card.soil { border-top: 4px solid #51cf66; }
+.metric-card.light { border-top: 4px solid #ffd43b; }
+.metric-card.ph { border-top: 4px solid #845ef7; }
+
+/* =====================================================
+   ML.html
+   ===================================================== */
+
+.ml-container {
+  display: flex;
+  gap: 20px;
+}
+
+.ml-input, .ml-output {
+  flex: 1;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f8f9fa;
+}
+
+
+/* =====================================================
+   END OF FILE
+   ===================================================== */

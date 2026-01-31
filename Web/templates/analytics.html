@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Soil Moisture History</h2>
+
+<div style="width:700px;height:400px;">
+  <canvas id="soilChart"></canvas>
+</div>
+
+<!-- ✅ Chart logic AFTER base.html -->
+<script src="{{ url_for('static', filename='js/chart_soil.js') }}"></script>
+
+{% endblock %}

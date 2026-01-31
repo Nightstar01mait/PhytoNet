@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-center">
+  <div class="card-box">
+    <h2>🌿 Wi-Fi Setup</h2>
+    <p>Configure Pico W network</p>
+
+    <input type="text" id="ssid" placeholder="Wi-Fi Name (SSID)">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="saveWifi()">Save & Connect</button>
+
+    <p id="status"></p>
+  </div>
+</div>
+
+<script>
+function saveWifi() {
+  fetch("/wifi-config", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      ssid: document.getElementById("ssid").value,
+      password: document.getElementById("password").value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("status").innerText = data.message;
+  });
+}
+</script>
+
+{% endblock %}

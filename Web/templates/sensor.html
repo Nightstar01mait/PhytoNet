@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard">
+
+  <h1>🌿 Sensor & Nutrient Health Dashboard</h1>
+  <p class="subtitle">Real-time plant monitoring system</p>
+
+  <!-- ================= ENVIRONMENT ================= -->
+  <div class="panel">
+    <h2>🌡 Environment Sensors</h2>
+
+    <table class="sensor-table">
+      <tr>
+        <th>Sensor</th>
+        <th>Value</th>
+        <th>Unit</th>
+        <th>Status</th>
+      </tr>
+
+      <tr>
+        <td>Temperature</td>
+        <td id="tempVal">--</td>
+        <td>°C</td>
+        <td><span id="tempStatus" class="badge bad">Not Connected</span></td>
+      </tr>
+
+      <tr>
+        <td>Humidity</td>
+        <td id="humVal">--</td>
+        <td>%</td>
+        <td><span id="humStatus" class="badge bad">Not Connected</span></td>
+      </tr>
+
+      <tr>
+        <td>Soil Moisture</td>
+        <td id="soilVal">--</td>
+        <td></td>
+        <td><span id="soilStatus" class="badge bad">Not Connected</span></td>
+      </tr>
+
+      <tr>
+        <td>Light</td>
+        <td id="lightVal">--</td>
+        <td></td>
+        <td><span id="lightStatus" class="badge bad">Not Connected</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ================= NPK ================= -->
+  <div class="panel">
+    <h2>🧪 Soil Nutrients (NPK)</h2>
+
+    <div class="nutrient-grid">
+      <div>Nitrogen (N) <span class="badge warn">Medium</span></div>
+      <div>Phosphorus (P) <span class="badge good">Optimal</span></div>
+      <div>Potassium (K) <span class="badge bad">Low</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function loadNPK() {
+  fetch("/npk-status")
+    .then(res => res.json())
+    .then(npk => {
+      updateNPK("nitrogen", npk.nitrogen, npk.connected);
+      updateNPK("phosphorus", npk.phosphorus, npk.connected);
+      updateNPK("potassium", npk.potassium, npk.connected);
+    });
+}
+function updateNPK(id, value, connected) {
+  const val = document.getElementById(id + "Val");
+  const led = document.getElementById(id + "Led");
+
+  if (!connected || value === null) {
+    val.innerText = "Device not connected";
+    led.className = "led off";
+    return;
+  }
+
+  val.innerText = value;
+  led.className = "led on";
+}
+function loadSensors() {
+  fetch("/sensor-status")
+    .then(res => res.json())
+    .then(d => updateEnv(d))
+    .catch(() => showDisconnected());
+}
+
+function updateEnv(d) {
+  updateRow("temp", d.temperature, 15, 45);
+  updateRow("hum", d.humidity, 20, 90);
+  updateRow("soil", d.soil, 200, 600);
+  updateRow("light", d.light, 200, 900);
+}
+
+function updateRow(id, val, min, max) {
+  const v = document.getElementById(id+"Val");
+  const s = document.getElementById(id+"Status");
+
+  if (val === null || val === undefined) {
+    v.innerText = "--";
+    s.innerText = "Not Connected";
+    s.className = "badge bad";
+    return;
+  }
+
+  v.innerText = val;
+
+  if (val >= min && val <= max) {
+    s.innerText = "OK";
+    s.className = "badge good";
+  } else {
+    s.innerText = "Alert";
+    s.className = "badge warn";
+  }
+}
+
+function showDisconnected() {
+  ["temp","hum","soil","light"].forEach(id => {
+    document.getElementById(id+"Val").innerText = "--";
+    document.getElementById(id+"Status").innerText = "Offline";
+    document.getElementById(id+"Status").className = "badge bad";
+  });
+}
+
+loadSensors();
+setInterval(loadNPK, 3000);
+setInterval(loadSensors, 3000);
+</script>
+
+{% endblock %}

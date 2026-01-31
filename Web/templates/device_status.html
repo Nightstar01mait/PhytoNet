@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-center">
+  <div class="card-box">
+    <h2>📡 Device Status</h2>
+    <p>Raspberry Pi Pico W</p>
+
+    <p>Status: <span id="conn">Checking...</span></p>
+    <p>IP Address: <span id="ip">--</span></p>
+    <p>Signal Strength: <span id="rssi">--</span></p>
+    <p>Last Seen: <span id="last">--</span></p>
+
+    <button onclick="restart()">Restart Device</button>
+  </div>
+</div>
+
+<script>
+function loadStatus() {
+  fetch("/device-status")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("conn").innerText =
+        data.connected ? "🟢 Connected" : "🔴 Offline";
+
+      document.getElementById("ip").innerText = data.ip || "--";
+      document.getElementById("last").innerText = data.last_seen || "--";
+
+      const rssi = document.getElementById("rssi");
+      if (data.rssi !== null) {
+        rssi.innerText = data.rssi + " dBm";
+        rssi.className =
+          data.rssi >= -60 ? "good" :
+          data.rssi >= -70 ? "fair" : "poor";
+      }
+    });
+}
+
+function restart() {
+  fetch("/restart-device", { method: "POST" })
+    .then(res => res.json())
+    .then(data => alert(data.message));
+}
+
+loadStatus();
+setInterval(loadStatus, 5000);
+</script>
+
+{% endblock %}

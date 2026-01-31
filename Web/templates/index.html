@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 style="text-align:center;">🌱 Plant Configuration</h1>
+
+<div class="home-layout">
+
+  <!-- ========== LEFT : PLANT FORM ========== -->
+  <div class="card-box">
+    <h2>{{ 'Edit Plant' if edit_plant else 'Add Plant' }}</h2>
+
+    <form method="POST" action="{{ '/update-plant' if edit_plant else '/save-plant' }}">
+
+      <!-- ✅ ALWAYS PRESENT -->
+      <input type="text" name="plant_name"
+       value="{{ edit_plant[1] if edit_plant else '' }}"
+       placeholder="Plant Name" required>
+
+      <input type="text" name="plant_type"
+       value="{{ edit_plant[2] if edit_plant else '' }}"
+       placeholder="Plant Type" required>
+
+      <input type="number" name="plant_age"
+       value="{{ edit_plant[4] if edit_plant else '' }}"
+       placeholder="Plant Age (days)" required>
+
+      <input type="text" name="soil_type"
+       value="{{ edit_plant[5] if edit_plant else '' }}"
+       placeholder="Soil Type" required>
+
+      <input type="text" name="location"
+       value="{{ edit_plant[6] if edit_plant else '' }}"
+       placeholder="Location" required>
+
+      <input type="number" step="0.1" name="soil_ph"
+       value="{{ edit_plant[3] if edit_plant else '' }}"
+       placeholder="Current Soil pH" required>
+
+      <input type="number" name="duration"
+       value="{{ edit_plant[7] if edit_plant else '' }}"
+       placeholder="Monitoring Duration (days)" required>
+
+      <input type="number" name="interval"
+       value="{{ edit_plant[8] if edit_plant else '' }}"
+       placeholder="Interval (minutes)" required>
+
+      {% if edit_plant %}
+      <input type="hidden" name="plant_id" value="{{ edit_plant[0] }}">
+      {% endif %}
+
+      <button type="submit">
+        {{ 'Update Plant' if edit_plant else 'Save Plant' }}
+      </button>
+    </form>
+  </div>
+
+  <!-- ========== RIGHT : PLANT LIST ========== -->
+  <div class="panel">
+    <h2>📋 Plant List</h2>
+
+    {% if plants and plants|length > 0 %}
+    <ul class="todo-list">
+      {% for plant in plants %}
+      <li>
+        <div>
+          <b>{{ plant[1] }}</b><br>
+          <small>
+            Type: {{ plant[2] }} |
+            pH: {{ plant[3] if plant[3] else "-" }} |
+            Status:
+            {% if plant[10] == 'running' %}
+              🟢 Running
+            {% elif plant[10] == 'paused' %}
+              🟡 Paused
+            {% else %}
+              🔴 Stopped
+            {% endif %}
+          </small>
+        </div>
+
+        <div class="todo-actions">
+          <a href="/dashboard/{{ plant[0] }}" title="Dashboard">📊</a>
+          <a href="/repeat/{{ plant[0] }}">🔁</a>
+          <a href="/delete/{{ plant[0] }}">🗑️</a>
+          <a href="/edit/{{ plant[0] }}">✏️</a>
+          <a href="/status/{{ plant[0] }}/paused">⏸</a>
+          <a href="/status/{{ plant[0] }}/running">▶</a>
+          <a href="/status/{{ plant[0] }}/stopped">⛔</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p>No plants added yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>🌱 Live Dashboard</h1>
+
+{% if plant %}
+  <h2 style="text-align:center;">🌿 {{ plant[1] }} Dashboard</h2>
+{% else %}
+  <p>No plant selected</p>
+{% endif %}
+
+<!-- ================= PLANT SIGNAL ================= -->
+<h2 style="margin-top:20px;">⚡ Plant Signal (Measured)</h2>
+<div class="cards">
+  <div class="card">
+    🌿 Plant Bio-Signal<br>
+    <span id="plant_signal">--</span> mV
+  </div>
+</div>
+
+<!-- ================= ENVIRONMENT ================= -->
+<div class="cards">
+  <div class="card">🌡 Temperature<br><span id="temp">--</span> °C</div>
+  <div class="card">💧 Humidity<br><span id="hum">--</span> %</div>
+  <div class="card">🌱 Soil Moisture<br><span id="soil">--</span></div>
+  <div class="card">💡 Luminosity<br><span id="light">--</span> lux</div>
+</div>
+
+<!-- ================= PLANT CONDITION ================= -->
+<h2 style="margin-top:30px;">🌿 Plant Condition</h2>
+<div class="cards">
+  <div class="card">🍃 Leaf Moisture<br><span id="leaf_moisture">--</span> %</div>
+  <div class="card">
+    ⚗ Soil pH Level<br>
+    <span id="ph">{{ plant[3] if plant else "--" }}</span>
+  </div>
+</div>
+
+<!-- ================= NPK ================= -->
+<h2 style="margin-top:30px; text-align:center;">🧪 Soil Nutrients (NPK)</h2>
+<div class="cards">
+  <div class="card">🟦 Nitrogen<br><span id="nitrogen">--</span></div>
+  <div class="card">🟨 Phosphorus<br><span id="phosphorus">--</span></div>
+  <div class="card">🟥 Potassium<br><span id="potassium">--</span></div>
+</div>
+
+<!-- ================= TIME ================= -->
+<h2 style="margin-top:10px;">⏰ Current Time</h2>
+<div class="cards">
+  <div class="card">📅 Date<br><span id="date">--</span></div>
+  <div class="card">⏱ Time<br><span id="time">--</span></div>
+</div>
+
+<!-- ================= LAST DATA ================= -->
+<h2 class="section-title">📊 Latest Recorded Data</h2>
+
+{% if last_data %}
+<p class="last-updated">
+  ⏱ Last Updated: {{ last_data[10] }}
+</p>
+
+<div class="metric-grid">
+
+  <div class="metric-card temp">
+    <span class="label">🌡 Temperature</span>
+    <span class="value">{{ last_data[2] }} °C</span>
+  </div>
+
+  <div class="metric-card humidity">
+    <span class="label">💧 Humidity</span>
+    <span class="value">{{ last_data[3] }} %</span>
+  </div>
+
+  <div class="metric-card soil">
+    <span class="label">🌱 Soil Moisture</span>
+    <span class="value">{{ last_data[4] }}</span>
+  </div>
+
+  <div class="metric-card light">
+    <span class="label">☀ Light</span>
+    <span class="value">{{ last_data[5] }} lux</span>
+  </div>
+
+  <div class="metric-card ph">
+    <span class="label">⚗ Soil pH</span>
+    <span class="value">{{ last_data[6] }}</span>
+  </div>
+
+</div>
+
+{% else %}
+<p>No sensor data recorded yet.</p>
+{% endif %}
+
+
+
+
+
+
+
+<!-- ================= JS (ALWAYS LOAD) ================= -->
+<script>
+function updateTime() {
+  const now = new Date();
+  document.getElementById("date").innerText = now.toLocaleDateString();
+  document.getElementById("time").innerText = now.toLocaleTimeString();
+}
+setInterval(updateTime, 1000);
+updateTime();
+</script>
+
+{% endblock %}
